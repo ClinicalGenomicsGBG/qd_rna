@@ -123,7 +123,7 @@ nextflow:
   config: "/clinical/exec/qdrna/qdrna/configs/nextflow.qd_rna.config" # Nextflow config file (path)
 
 hcp:
-  credentials: "/clinical/exec/qdrna/credentials/gmc-legacy_credentials.json"  # IRIS credentials file (path)
+  credentials: "/clinical/exec/qdrna/credentials/gmc-west_bdcuser_iris.json"  # IRIS credentials file (path)
   parallel: 4 # Number of parallel HCP conenctions (integer)
 
 s3:
@@ -138,6 +138,7 @@ slims:
   map:  # Mapping of keys to SLIMS field(s) (Use json: prefix and dot notation for JSON fields) (mapping
     files: "json:cntn_cstm_demuxerSampleResult.fastq_paths"
     hcp_remote_keys: "json:cntn_cstm_demuxerBackupSampleResult.remote_keys"
+    hcp_bucket: "json:cntn_cstm_demuxerBackupSampleResult.bucket"
     run: "cntn_cstm_runTag"
     reads: "cntn_cstm_fastqReads"
   match:
