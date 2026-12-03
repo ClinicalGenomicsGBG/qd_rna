@@ -14,6 +14,7 @@ def fetch(
     credentials: Path,
     local_path: Path,
     remote_key: str,
+    bucket: str,
 ) -> Path:
     """Fetches a file from HCP."""
     sys.stdout = open("/dev/null", "w", encoding="utf-8")
@@ -21,7 +22,7 @@ def fetch(
 
     hcpm = HCPManager(
         credentials_path=credentials,
-        bucket="data",  # FIXME: make this configurable
+        bucket=bucket,
     )
 
     hcpm.download_file(
@@ -43,7 +44,7 @@ def callback(
 
     def inner(local_path: Path) -> None:
         logger.debug(f"Fetched {local_path.name} from hcp")
-        sample.files.insert(f_idx, local_path)
+        sample.files[f_idx] = local_path
         cleaner.register(local_path.resolve())
 
     return inner
