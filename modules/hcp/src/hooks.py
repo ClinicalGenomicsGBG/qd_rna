@@ -39,7 +39,7 @@ def hcp_fetch(
                 continue
 
             if sample.hcp_bucket is None:
-                logger.warning(f"No bucket for {sample.uuid}")
+                logger.warning(f"No bucket for {sample.id}")
                 continue
 
             fastq_temp = (workdir / "from_hcp")
