@@ -118,6 +118,7 @@ def _pipeline_args(config: Config, workdir: Path, nf_samples: Path, /):
         f"--tools_cutoff {config.rnafusion.tools_cutoff}",
         f"--fusioncatcher_limitSjdbInsertNsj {config.limitSjdbInsertNsj}",
         f"--fusioninspector_limitSjdbInsertNsj {config.limitSjdbInsertNsj}",
+        f"--cram starfusion",
         "--all",
     ]
 
@@ -199,11 +200,11 @@ def _standalone_arriba_visualisation(
     checkpoint="DUMMY",
 )
 @output(
-    "star_for_starfusion/{sample.id}.Aligned.sortedByCoord.out.cram",
+    "cram_starfusion/{sample.id}.star_for_starfusion.Aligned.sortedByCoord.out.cram",
     dst_dir="{sample.id}_{sample.last_run}_{timestamp}",
 )
 @output(
-    "star_for_starfusion/{sample.id}.Aligned.sortedByCoord.out.cram.crai",
+    "cram_starfusion/{sample.id}.star_for_starfusion.Aligned.sortedByCoord.out.cram.crai",
     dst_dir="{sample.id}_{sample.last_run}_{timestamp}",
 )
 # Intermediate outputs
@@ -313,17 +314,6 @@ def rnafusion(
         executor=executor,
         root=root,
         logger=logger,
-    )
-
-    # compress_bams creates declared output crams from available bams
-    compress_bams(
-        samples=samples,
-        logger=logger,
-        root=root,
-        executor=executor,
-        config=config,
-        reference=config.rnafusion.fasta,
-        workdir=workdir
     )
 
     checkpoints.main.store(rnafusion_nf_config)
